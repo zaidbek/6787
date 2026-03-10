@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI murabbiy · chat bilan ta’lim</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- asosiy stillar -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAVIGATSIYA -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo"><i class="fas fa-brain" style="color:#9b8cff;"></i> AI<span class="gradient-text">Murabbiy</span></div>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link" data-target="home">Bosh sahifa</a></li>
+        <li><a href="#english" class="nav-link" data-target="english">English AI</a></li>
+        <li><a href="#math" class="nav-link" data-target="math">Math AI</a></li>
+        <li><a href="#history" class="nav-link" data-target="history">History AI</a></li>
+      </ul>
+      <button class="nav-cta" id="getStartedBtn"><span>Boshlash</span> <i class="fas fa-comment-dots"></i></button>
+      <div class="mobile-menu-icon"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HOME / BOSH SAHIFA (katta sarlavha, qisqa matn, boshlash tugmasi) -->
+    <section id="home" class="section hero-section">
+      <div class="hero-container">
+        <div class="hero-content fade-in">
+          <span class="hero-badge">🚀 ChatGPT usulida o‘rganish</span>
+          <h1 class="hero-title">Sun’iy intellekt bilan <span class="gradient-text">suhbatlashing</span></h1>
+          <p class="hero-description">English, Math va History bo‘yicha shaxsiy AI yordamchi. Savol yozing – insondek javob oling. IELTS, algebra, tarixiy voqealar – barchasi tushunarli va sodda.</p>
+          <button class="btn-primary" id="heroStartBtn">✨ Boshlash</button>
+        </div>
+        <div class="hero-visual fade-in-delay">
+          <div class="glass-sphere"></div>
+          <div class="floating-dot d1"></div>
+          <div class="floating-dot d2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BO'LIM KARTALARI (English, Math, History) – ular bosilganda chat ochiladi -->
+    <section id="cards-section" class="section cards-section">
+      <div class="container">
+        <h2 class="section-title fade-in">Qaysi fan bo‘yicha <span class="gradient-text">suhbatlashamiz?</span></h2>
+        <div class="cards-grid">
+          <!-- English AI kartasi -->
+          <div class="subject-card fade-in" data-subject="english">
+            <div class="card-icon"><i class="fas fa-language"></i></div>
+            <h3>English AI</h3>
+            <p>IELTS 5 → 9, grammar, speaking, vocabulary. ChatGPT kabi javob beradi.</p>
+            <button class="card-btn">🇬🇧 Suhbatni boshlash</button>
+          </div>
+          <!-- Math AI kartasi -->
+          <div class="subject-card fade-in" data-subject="math">
+            <div class="card-icon"><i class="fas fa-square-root-alt"></i></div>
+            <h3>Math AI</h3>
+            <p>Algebra, tenglamalar, misollar – qadam-baqadam tushuntirish.</p>
+            <button class="card-btn">📐 Suhbatni boshlash</button>
+          </div>
+          <!-- History AI kartasi -->
+          <div class="subject-card fade-in" data-subject="history">
+            <div class="card-icon"><i class="fas fa-scroll"></i></div>
+            <h3>History AI</h3>
+            <p>Tarixiy voqealar, sabablar, sodda tilda – istalgan mavzuda.</p>
+            <button class="card-btn">🏛️ Suhbatni boshlash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGLISH AI CHAT BO'LIMI (dastlab yashirin) -->
+    <section id="english-chat" class="section chat-section" style="display: none;">
+      <div class="container chat-container">
+        <div class="chat-header">
+          <span><i class="fas fa-robot" style="color:#9b8cff;"></i> English AI · IELTS va grammatika</span>
+          <button class="close-chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="englishMessages">
+          <div class="message ai">Hello! I'm your English AI assistant. Savolingizni yozing – masalan: “IELTS writing qanday yaxshilash?” yoki “Present Perfect tushuntir”.</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="englishInput" placeholder="Savol yozing..." autocomplete="off">
+          <button class="send-btn" data-subject="english"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATH AI CHAT BO'LIMI -->
+    <section id="math-chat" class="section chat-section" style="display: none;">
+      <div class="container chat-container">
+        <div class="chat-header">
+          <span><i class="fas fa-robot" style="color:#ffa07a;"></i> Math AI · algebra & tenglamalar</span>
+          <button class="close-chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="mathMessages">
+          <div class="message ai">Salom! Men Math AI. Matematik masalangizni yozing: “x²-5x+6=0 yech”, “kasrlarni qo‘shish” yoki “logarifmlar”.</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="mathInput" placeholder="Masala yozing...">
+          <button class="send-btn" data-subject="math"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY AI CHAT BO'LIMI -->
+    <section id="history-chat" class="section chat-section" style="display: none;">
+      <div class="container chat-container">
+        <div class="chat-header">
+          <span><i class="fas fa-robot" style="color:#d2b48c;"></i> History AI · sodda tilda tarix</span>
+          <button class="close-chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-messages" id="historyMessages">
+          <div class="message ai">Assalomu alaykum! History AI. Qaysi tarixiy mavzu qiziqtiradi? Masalan: “Ikkinchi jahon urushi sabablari” yoki “Amir Temur”.</div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="historyInput" placeholder="Savol yozing...">
+          <button class="send-btn" data-subject="history"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QO'SHIMCHA: asosiy bo'limga qaytish tugmasi (chat yopilganda) -->
+    <div class="back-to-cards" id="backToCards" style="display: none; text-align: center; margin: 1rem;">
+      <button class="secondary-btn"><i class="fas fa-arrow-left"></i> Boshqa fanga o‘tish</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 AI Murabbiy – sun’iy intellekt bilan ta’lim</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
